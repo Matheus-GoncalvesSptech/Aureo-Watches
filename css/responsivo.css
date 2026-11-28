@@ -1,0 +1,21 @@
+/* Tablet: duas colunas na vitrine e uma nos blocos editoriais */
+@media (max-width: 992px) {
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.3rem; }
+    .topo-principal { flex-direction: column; }
+    .bloco-lateral { grid-template-columns: 1fr; gap: var(--esp-40); }
+    .grade-colecoes, .grade-produtos, .grade-diferenciais, .rodape-grid { grid-template-columns: repeat(2, 1fr); }
+    .bloco-lateral-invertido .bloco-imagem { order: 0; }
+}
+/* Celular: conteúdo empilhado e menu que quebra linhas */
+@media (max-width: 600px) {
+    section { padding: var(--esp-64) 0; }
+    h1 { font-size: 2.5rem; }
+    h2 { font-size: 2rem; }
+    .menu-lista { flex-wrap: wrap; justify-content: center; gap: var(--esp-16); }
+    .grade-colecoes, .grade-produtos, .grade-diferenciais, .rodape-grid { grid-template-columns: 1fr; }
+    .hero-imagem, .bloco-imagem { height: 320px; }
+    .card-colecao img, .card-produto img { height: 320px; }
+    .hero-acoes { flex-direction: column; }
+    .botao { text-align: center; }
+}
