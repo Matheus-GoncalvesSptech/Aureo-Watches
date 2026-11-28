@@ -1,0 +1,30 @@
+@media (max-width: 900px) {
+  .grade-diferenciais, .rodape-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grade { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 2rem; }
+  .hero::after { background: linear-gradient(90deg, #16130f 12%, #16130fe0 39%, #16130f22 82%), linear-gradient(0deg, #15120ec9, transparent 25%); }
+}
+@media (max-width: 640px) {
+  .grade-colecoes, .grade-diferenciais, .rodape-grid { grid-template-columns: 1fr; }
+  .topo .barra, .topo nav { flex-wrap: wrap; }
+  .container { width: 90%; }
+  .barra { gap: .6rem; padding-block: 1rem; }
+  nav { gap: .8rem; }
+  .abertura { min-height: 640px; flex-direction: column-reverse; align-items: start; gap: 1rem; padding-block: 1.4rem 2.5rem; }
+  .capa { width: 100%; height: 70%; object-position: center 38%; }
+  .hero::after { background: linear-gradient(0deg, #16130f 34%, #16130fd9 46%, transparent 80%); }
+  .legenda { font-size: 1.15rem; background: #18140fd9; padding: .45rem .7rem; }
+  .legenda small { font-size: .67rem; }
+  .resumo { margin: 1rem 0 1.4rem; }
+  .grade { gap: 1.6rem .8rem; }
+  .filtros button { padding: .55rem .78rem; }
+  .historia, .detalhe { grid-template-columns: 1fr; gap: 0; }
+  .historia h2 { margin-bottom: 1.5rem; }
+  .ampliada { max-height: 32vh; }
+  .ficha { padding: 1.6rem; }
+  footer .barra { flex-wrap: wrap; gap: 1rem; }
+  footer p { order: 1; width: 100%; }
+}
+@media (max-width: 370px) {
+  .grade { grid-template-columns: 1fr; }
+  nav a { font-size: .82rem; }
+}
