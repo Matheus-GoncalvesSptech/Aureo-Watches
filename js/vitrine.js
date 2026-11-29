@@ -3,6 +3,25 @@ const pecas = [...document.querySelectorAll(".peca")];
 const resultado = document.querySelector("#resultado");
 const dialogo = document.querySelector("dialog");
 
+// Na prévia local do HTML, os formulários são servidos pelo Flask.
+const previaLocal = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
+  && /^55\d\d$/.test(location.port);
+if (location.protocol === "file:" || previaLocal) {
+  // Abra a vitrine com a mesma sessão dos formulários quando o Flask estiver ativo.
+  const vitrineLocal = new URL("http://127.0.0.1:5000/");
+  vitrineLocal.hash = location.hash;
+  fetch(vitrineLocal, { mode: "no-cors", cache: "no-store" })
+    .then(() => location.replace(vitrineLocal))
+    .catch(() => { /* A prévia estática continua disponível sem o servidor. */ });
+  for (const link of document.querySelectorAll("[data-atendimento]")) {
+    link.href = new URL(link.getAttribute("href"), "http://127.0.0.1:5000").href;
+  }
+}
+
+window.addEventListener("pageshow", evento => {
+  if (evento.persisted && location.protocol !== "file:" && !previaLocal) location.reload();
+});
+
 function filtrar(colecao) {
   for (const botao of filtros.querySelectorAll("button")) {
     botao.setAttribute("aria-pressed", String(botao.textContent === colecao));

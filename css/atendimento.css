@@ -1,0 +1,53 @@
+.barra { color: var(--papel); }
+.atendimento { width: min(88%, 30rem); margin: clamp(3rem, 9vw, 7rem) auto; }
+.atendimento h1 { font-size: clamp(2.7rem, 6vw, 4rem); margin-bottom: 1rem; }
+.atendimento form { display: grid; gap: .5rem; margin: 1.5rem 0; }
+.atendimento input, .atendimento textarea {
+  width: 100%; padding: .8rem; border: 1px solid var(--linha); font: inherit;
+}
+.atendimento textarea { resize: vertical; }
+.atendimento .botao { margin-top: .75rem; border: 0; }
+.atendimento a, .sair { text-decoration: underline; }
+.sair { justify-self: start; padding: 0; border: 0; background: transparent; }
+.atendimento [role="alert"] { color: #852b20; }
+
+.vitrine-conta {
+  --relogio: url("/img/produtos/heritage.jpg");
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: #151310;
+  background-image: linear-gradient(90deg, #151310 22%, #151310e8 37%, transparent 68%), var(--relogio);
+  background-size: 100% 100%, max(62vw, 70vh) auto;
+  background-position: center, right center;
+  background-repeat: no-repeat;
+}
+.vitrine-conta.cadastro { --relogio: url("/img/produtos/imperium.jpg"); }
+.vitrine-conta .atendimento {
+  width: min(88%, 29rem);
+  margin: auto 0 auto max(6%, calc((100% - 1380px) / 2));
+  padding: clamp(2rem, 4vw, 4rem) 0;
+  color: var(--papel);
+}
+.vitrine-conta .atendimento h1 { color: var(--ouro); }
+.vitrine-conta .atendimento input {
+  background: var(--papel);
+  border: 1px solid var(--ouro);
+  color: var(--tinta);
+}
+.vitrine-conta .atendimento [role="alert"] { color: #ffb8a8; }
+
+@media (max-width: 800px) {
+  .vitrine-conta {
+    --altura-foto: clamp(12rem, 36vw, 18rem);
+    background-image: none;
+  }
+  .vitrine-conta::before {
+    content: "";
+    order: 1;
+    height: var(--altura-foto);
+    background: linear-gradient(0deg, #151310, transparent 35%), var(--relogio) center 48% / cover;
+  }
+  .vitrine-conta .atendimento { order: 2; margin: 0 auto; padding: 1rem 0 3rem; }
+}

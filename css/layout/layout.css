@@ -4,9 +4,14 @@
 .barra { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.4rem; }
 .marca { display: block; font-size: clamp(2rem, 4vw, 3rem); color: var(--papel); }
 .marca span { color: var(--ouro); }
-nav { display: flex; gap: clamp(1.1rem, 3vw, 3rem); }
+nav { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(1.1rem, 3vw, 3rem); }
 nav a, footer a { font-size: .9rem; }
 nav a:hover, footer a[href]:hover { color: var(--ouro); text-decoration: underline; text-underline-offset: .35em; }
+.acoes-conta { display: inline-flex; gap: .5rem; }
+.acoes-conta a { padding: .45rem .9rem; border: 1px solid var(--ouro); font-weight: 600; }
+.acoes-conta .entrar { color: var(--ouro); }
+.acoes-conta .cadastrar { background: var(--ouro); color: var(--tinta); }
+.acoes-conta a:hover { background: #ffe4ae; color: var(--tinta); text-decoration: none; }
 
 /* Capa da campanha */
 .hero { isolation: isolate; position: relative; overflow: hidden; background: #16130f; color: var(--papel); }

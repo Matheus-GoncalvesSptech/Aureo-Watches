@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set titulo = {'login': 'Entrar na sua conta', 'cadastro': 'Criar conta', 'contato': 'Entrar em contato'}[tela] %}
+  <title>{{ titulo }} | Áureo Watch</title>
+  <link rel="icon" href="/img/logo/inicial-aurea.svg">
+  <link rel="stylesheet" href="/css/base/base.css">
+  <link rel="stylesheet" href="/css/layout/layout.css">
+  <link rel="stylesheet" href="/css/atendimento.css">
+</head>
+<body{% if tela in ('login', 'cadastro') %} class="vitrine-conta {{ tela }}"{% endif %}>
+  <header class="topo">
+    <div class="container barra">
+      <a class="marca" href="/" aria-label="Áureo, início"><span>Á</span>ureo</a>
+      <a href="/">Voltar à vitrine</a>
+    </div>
+  </header>
+  <main class="atendimento">
+    <h1>{{ titulo }}</h1>
+    {% if tela == 'login' %}<p>Entre para enviar sua mensagem à Áureo Watch.</p>{% endif %}
+    {% if erro %}<p role="alert">{{ erro }}</p>{% endif %}
+    {% for aviso in get_flashed_messages() %}<p role="status">{{ aviso }}</p>{% endfor %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      {% if tela == 'contato' %}
+        <label for="mensagem">Sua mensagem</label>
+        <textarea id="mensagem" name="mensagem" rows="6" maxlength="4000" required>{{ request.form.get('mensagem', '') }}</textarea>
+        <button class="botao" type="submit">Enviar mensagem</button>
+      {% else %}
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" maxlength="254" autocomplete="username" value="{{ request.form.get('email', '') }}" required>
+        <label for="senha">Senha{% if tela == 'cadastro' %} (8 a 128 caracteres){% endif %}</label>
+        <input id="senha" name="senha" type="password" maxlength="128" {% if tela == 'cadastro' %}minlength="8" autocomplete="new-password"{% else %}autocomplete="current-password"{% endif %} required>
+        <button class="botao" type="submit">{{ 'Criar conta' if tela == 'cadastro' else 'Entrar' }}</button>
+      {% endif %}
+    </form>
+    {% if tela == 'login' %}
+      <a href="/cadastro">Criar uma conta</a>
+    {% elif tela == 'cadastro' %}
+      <a href="/login">Já tenho uma conta</a>
+    {% else %}
+      <form method="post" action="/sair">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="sair" type="submit">Sair da conta</button>
+      </form>
+    {% endif %}
+  </main>
+</body>
+</html>

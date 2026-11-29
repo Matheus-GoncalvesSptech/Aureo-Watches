@@ -15,8 +15,19 @@
   <a class="salto" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="container barra">
-      <a class="marca" href="#inicio" aria-label="Áurea, início"><span>Á</span>urea</a>
-      <nav aria-label="Menu principal"><a href="#colecoes">Coleções</a><a href="#destaques">Relógios</a><a href="#sobre">A marca</a><a href="#contato">Contato</a></nav>
+      <a class="marca" href="#inicio" aria-label="Áureo, início"><span>Á</span>ureo</a>
+      <nav aria-label="Menu principal">
+        <a href="#colecoes">Coleções</a>
+        <a href="#destaques">Relógios</a>
+        <a href="#sobre">A marca</a>
+        <a href="/contato" data-atendimento>Contato</a>
+        <!-- {% if 'usuario_id' not in session %} -->
+        <span class="acoes-conta">
+          <a class="entrar" href="/login" data-atendimento>Entrar</a>
+          <a class="cadastrar" href="/cadastro" data-atendimento>Criar conta</a>
+        </span>
+        <!-- {% endif %} -->
+      </nav>
     </div>
   </header>
   <main id="conteudo">
@@ -181,7 +192,7 @@
       <p class="rotulo">Áureo Watch</p>
       <h2>Mais do que medir o tempo, marcar momentos.</h2>
       <p>Descubra relógios que transformam a passagem do tempo em expressão de estilo, memória e elegância.</p>
-      <a class="botao botao-principal" href="#contato">Entrar em contato</a>
+      <a class="botao botao-principal" href="/contato" data-atendimento>Entrar em contato</a>
      </div>
     </div>
    </section>
